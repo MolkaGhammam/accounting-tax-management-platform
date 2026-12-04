@@ -93,7 +93,7 @@ I used functional exploration and end-to-end and regression testing to examine f
 The available audit combines manual observations with Codex-assisted automated testing. Some permission scenarios were blocked, and official filing and payment were outside its tested scope.
 
 > 📋 **Testing evidence**  
-> A sanitized QA report is planned for this repository. Its findings, test coverage and presentation will be preserved where safe, while personal information, sensitive details and identifying screenshots will be removed or irreversibly redacted before publication.
+> The [sanitized QA report](docs/Accounting-Tax-Management-QA-Report.docx) presents the testing methodology, selected aggregate results and coverage limitations. It was rebuilt for this portfolio without the original screenshots, personal or confidential information, or detailed security findings.
 
 ## 🛠️ Technology stack
 
