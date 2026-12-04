@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="منصة القانون الذكي">
+  <rect width="64" height="64" rx="18" fill="#12414F" />
+  <path
+    d="M19.5 18h18.9A9.4 9.4 0 0 1 47.8 27.4V49H26.9a9.8 9.8 0 0 1-9.8-9.8V20.8c0-1.5 1-2.8 2.4-2.8Z"
+    fill="#F8FAFA"
+  />
+  <path
+    d="M24.8 27h13.4M24.8 34.6h10.5M24.8 42.2h15.6"
+    stroke="#1F8A7D"
+    stroke-width="3.8"
+    stroke-linecap="round"
+  />
+  <path
+    d="M39.7 22.4v18m0 0 6.6-5.1m-6.6 5.1-6.6-5.1"
+    stroke="#12414F"
+    stroke-width="3.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    opacity=".92"
+  />
+  <circle cx="47.6" cy="21.6" r="4" fill="#2DD4BF" />
+  <circle cx="47.6" cy="43.2" r="4" fill="#2DD4BF" />
+</svg>

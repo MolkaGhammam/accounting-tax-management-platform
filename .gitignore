@@ -1,0 +1,54 @@
+# Local configuration and credentials
+.env
+.env.*
+*.env
+*.env.*
+.npmrc
+.netrc
+.credentials/
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.keystore
+# Dependencies and build products
+node_modules/
+dist/
+build/
+coverage/
+.tanstack/
+.cache/
+.next/
+.vite/
+*.tsbuildinfo
+/frontend/src/routeTree.gen.ts
+__pycache__/
+*.py[cod]
+# Runtime data and private material
+logs/
+*.log
+uploads/
+backups/
+backup/
+data/
+exports/
+storage/
+*.sql
+*.sqlite*
+*.db
+*.bak
+*.dump
+*.archive
+*.tar
+*.tar.gz
+*.zip
+# Temporary and generated files
+.tmp/
+tmp/
+temp/
+*.tmp
+*.swp
+~$*
+.DS_Store
+Thumbs.db

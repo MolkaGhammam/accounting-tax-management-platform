@@ -1,0 +1,1101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<declarationMensuelle xmlns="urn:tradrly:dgi:declaration-mensuelle:2026" version="2026.1" formulaire="mensuelle2026">
+  <!-- Modèle vide. Chaque <champ> est remplissable. Au remplissage, les sections et lignes vides sont omises :
+       le document final contient seulement les sections utilisées (nombre de pages variable). -->
+  <section id="entete" titre_fr="En-tête et identification" titre_ar="رأس التصريح والمعرّف الجبائي" pageFormulaire="1" toujoursIncluse="true">
+    <ligne id="entete.code_declaration" libelle_fr="Code déclaration (0 spontanée, 1 régularisation, 2 rectification, 3 taxation d'office, 4 cessation)" libelle_ar="رمز التصريح">
+      <champ id="entete.code_declaration.valeur" colonne="valeur" type="enum" role="input" defaut="0" valeurs="0 1 2 3 4"/>
+    </ligne>
+    <ligne id="entete.mois" libelle_fr="Mois" libelle_ar="الشهر">
+      <champ id="entete.mois.valeur" colonne="valeur" type="integer" role="input" valeurs="1 2 3 4 5 6 7 8 9 10 11 12"/>
+    </ligne>
+    <ligne id="entete.annee" libelle_fr="Année" libelle_ar="السنة">
+      <champ id="entete.annee.valeur" colonne="valeur" type="integer" role="input"/>
+    </ligne>
+    <ligne id="entete.mf_identifiant" libelle_fr="Matricule fiscal : identifiant (7 chiffres + clé)" libelle_ar="المعرف الجبائي">
+      <champ id="entete.mf_identifiant.valeur" colonne="valeur" type="text" role="input"/>
+    </ligne>
+    <ligne id="entete.mf_code_tva" libelle_fr="Matricule fiscal : code TVA" libelle_ar="رمز الأداء على القيمة المضافة">
+      <champ id="entete.mf_code_tva.valeur" colonne="valeur" type="text" role="input"/>
+    </ligne>
+    <ligne id="entete.mf_code_categorie" libelle_fr="Matricule fiscal : code catégorie" libelle_ar="رمز الصنف">
+      <champ id="entete.mf_code_categorie.valeur" colonne="valeur" type="text" role="input"/>
+    </ligne>
+    <ligne id="entete.mf_etab_secondaire" libelle_fr="Matricule fiscal : n° établissement secondaire" libelle_ar="رقم الفرع الثانوي">
+      <champ id="entete.mf_etab_secondaire.valeur" colonne="valeur" type="text" role="input" defaut="000"/>
+    </ligne>
+    <ligne id="entete.raison_sociale" libelle_fr="Nom et prénom ou raison sociale" libelle_ar="الاسم واللقب أو الاسم الاجتماعي">
+      <champ id="entete.raison_sociale.valeur" colonne="valeur" type="text" role="input"/>
+    </ligne>
+    <ligne id="entete.adresse" libelle_fr="Adresse ou siège social" libelle_ar="العنوان أو المقر الاجتماعي">
+      <champ id="entete.adresse.valeur" colonne="valeur" type="text" role="input"/>
+    </ligne>
+    <ligne id="entete.code_postal" libelle_fr="Code postal" libelle_ar="الترقيم البريدي">
+      <champ id="entete.code_postal.valeur" colonne="valeur" type="text" role="input"/>
+    </ligne>
+    <ligne id="entete.activite" libelle_fr="Activité" libelle_ar="النشاط">
+      <champ id="entete.activite.valeur" colonne="valeur" type="text" role="input"/>
+    </ligne>
+    <ligne id="entete.date_cessation" libelle_fr="Date de cessation d'activité" libelle_ar="تاريخ توقيف النشاط">
+      <champ id="entete.date_cessation.valeur" colonne="valeur" type="date" role="input"/>
+    </ligne>
+    <ligne id="entete.coche_ras" libelle_fr="Impôt déclaré (case) : Retenue à la source" libelle_ar="نوع الأداء المدفوع: الخصم من المورد">
+      <champ id="entete.coche_ras.valeur" colonne="valeur" type="bool" role="computed"/>
+    </ligne>
+    <ligne id="entete.coche_tfp" libelle_fr="Impôt déclaré (case) : TFP" libelle_ar="نوع الأداء المدفوع: الأداء على التكوين المهني">
+      <champ id="entete.coche_tfp.valeur" colonne="valeur" type="bool" role="computed"/>
+    </ligne>
+    <ligne id="entete.coche_foprolos" libelle_fr="Impôt déclaré (case) : FOPROLOS" libelle_ar="نوع الأداء المدفوع: المساهمة في صندوق النهوض بالمسكن">
+      <champ id="entete.coche_foprolos.valeur" colonne="valeur" type="bool" role="computed"/>
+    </ligne>
+    <ligne id="entete.coche_dc" libelle_fr="Impôt déclaré (case) : Droit de consommation" libelle_ar="نوع الأداء المدفوع: المعلوم على الاستهلاك">
+      <champ id="entete.coche_dc.valeur" colonne="valeur" type="bool" role="computed"/>
+    </ligne>
+    <ligne id="entete.coche_tva" libelle_fr="Impôt déclaré (case) : TVA" libelle_ar="نوع الأداء المدفوع: الأداء على القيمة المضافة">
+      <champ id="entete.coche_tva.valeur" colonne="valeur" type="bool" role="computed"/>
+    </ligne>
+    <ligne id="entete.coche_autres" libelle_fr="Impôt déclaré (case) : Autres taxes sur le CA" libelle_ar="نوع الأداء المدفوع: معاليم أخرى على رقم المعاملات">
+      <champ id="entete.coche_autres.valeur" colonne="valeur" type="bool" role="computed"/>
+    </ligne>
+    <ligne id="entete.coche_timbre" libelle_fr="Impôt déclaré (case) : Droit de timbre" libelle_ar="نوع الأداء المدفوع: معلوم الطابع الجبائي">
+      <champ id="entete.coche_timbre.valeur" colonne="valeur" type="bool" role="computed"/>
+    </ligne>
+    <ligne id="entete.coche_tcl" libelle_fr="Impôt déclaré (case) : TCL" libelle_ar="نوع الأداء المدفوع: المعلوم على المؤسسات">
+      <champ id="entete.coche_tcl.valeur" colonne="valeur" type="bool" role="computed"/>
+    </ligne>
+    <ligne id="entete.coche_hotel" libelle_fr="Impôt déclaré (case) : Taxe hôtelière" libelle_ar="نوع الأداء المدفوع: المعلوم على النزل">
+      <champ id="entete.coche_hotel.valeur" colonne="valeur" type="bool" role="computed"/>
+    </ligne>
+    <ligne id="entete.coche_licence" libelle_fr="Impôt déclaré (case) : Droit de licence" libelle_ar="نوع الأداء المدفوع: معلوم الإجازة">
+      <champ id="entete.coche_licence.valeur" colonne="valeur" type="bool" role="computed"/>
+    </ligne>
+  </section>
+  <section id="ras" titre_fr="Retenue à la source" titre_ar="الخصم من المورد" pageFormulaire="1-4" toujoursIncluse="false">
+    <ligne id="ras.l01" libelle_fr="1. Salaires, pensions et rentes viagères (barème)" libelle_ar="المرتبات والأجور والجرايات والإيرادات العمرية (القانون العام)">
+      <champ id="ras.l01.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l01.montant" colonne="montant" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="ras.l02" libelle_fr="2. Salaires et avantages payés aux étrangers (20 %, 25 % prise en charge)" libelle_ar="المرتبات والأجور المدفوعة للأجانب">
+      <champ id="ras.l02.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l02.taux" colonne="taux" type="rate" role="input" defaut="0.2" valeurs="0.2 0.25"/>
+      <champ id="ras.l02.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l03" libelle_fr="3. Contribution sociale de solidarité sur salaires" libelle_ar="المساهمة الاجتماعية التضامنية على المرتبات">
+      <champ id="ras.l03.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l03.montant" colonne="montant" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="ras.l04_res_pp" libelle_fr="4. Commissions, courtages, loyers, rémunérations non commerciales — résidents, personnes physiques" libelle_ar="العمولات والأكرية — مقيمون، أشخاص طبيعيون">
+      <champ id="ras.l04_res_pp.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l04_res_pp.taux" colonne="taux" type="rate" role="constant" defaut="0.1"/>
+      <champ id="ras.l04_res_pp.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l04_res_pm" libelle_fr="4. Idem — résidents, personnes morales" libelle_ar="العمولات والأكرية — مقيمون، أشخاص معنويون">
+      <champ id="ras.l04_res_pm.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l04_res_pm.taux" colonne="taux" type="rate" role="constant" defaut="0.1"/>
+      <champ id="ras.l04_res_pm.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l04_nres_pp" libelle_fr="4. Idem — non-résidents, personnes physiques (15 %, 17,64 % prise en charge)" libelle_ar="العمولات والأكرية — غير مقيمين، أشخاص طبيعيون">
+      <champ id="ras.l04_nres_pp.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l04_nres_pp.taux" colonne="taux" type="rate" role="input" defaut="0.15" valeurs="0.15 0.1764"/>
+      <champ id="ras.l04_nres_pp.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l04_nres_pm" libelle_fr="4. Idem — non-résidents, personnes morales (15 %, 17,64 %)" libelle_ar="العمولات والأكرية — غير مقيمين، أشخاص معنويون">
+      <champ id="ras.l04_nres_pm.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l04_nres_pm.taux" colonne="taux" type="rate" role="input" defaut="0.15" valeurs="0.15 0.1764"/>
+      <champ id="ras.l04_nres_pm.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l05" libelle_fr="5. Honoraires — personnes physiques hors régime réel" libelle_ar="الأتعاب — أشخاص طبيعيون غير خاضعين للنظام الحقيقي">
+      <champ id="ras.l05.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l05.taux" colonne="taux" type="rate" role="constant" defaut="0.1"/>
+      <champ id="ras.l05.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l06" libelle_fr="6. Honoraires — personnes morales à l'IS et personnes physiques au réel" libelle_ar="الأتعاب — أشخاص معنويون وأشخاص طبيعيون حسب النظام الحقيقي">
+      <champ id="ras.l06.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l06.taux" colonne="taux" type="rate" role="constant" defaut="0.03"/>
+      <champ id="ras.l06.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l07" libelle_fr="7. Rémunérations des artistes et créateurs" libelle_ar="المكافآت المدفوعة إلى الفنانين والمبدعين">
+      <champ id="ras.l07.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l07.taux" colonne="taux" type="rate" role="constant" defaut="0.05"/>
+      <champ id="ras.l07.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l08" libelle_fr="8. Loyers des hôtels (personnes à l'IS ou au réel)" libelle_ar="أكرية النزل">
+      <champ id="ras.l08.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l08.taux" colonne="taux" type="rate" role="constant" defaut="0.05"/>
+      <champ id="ras.l08.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l09" libelle_fr="9. Rémunérations de la performance dans les services" libelle_ar="المكافآت مقابل النجاعة في إسداء الخدمات">
+      <champ id="ras.l09.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l09.taux" colonne="taux" type="rate" role="constant" defaut="0.1"/>
+      <champ id="ras.l09.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l10" libelle_fr="10. Intérêts des comptes d'épargne, emprunts obligataires, bons du Trésor (20 %, 25 %)" libelle_ar="فوائد الإيداعات والقروض الرقاعية ورقاع الخزينة">
+      <champ id="ras.l10.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l10.taux" colonne="taux" type="rate" role="input" defaut="0.2" valeurs="0.2 0.25"/>
+      <champ id="ras.l10.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l11_res_pp" libelle_fr="11. Autres revenus de capitaux mobiliers — résidents PP" libelle_ar="مداخيل رؤوس الأموال المنقولة الأخرى — مقيمون، أشخاص طبيعيون">
+      <champ id="ras.l11_res_pp.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l11_res_pp.taux" colonne="taux" type="rate" role="constant" defaut="0.2"/>
+      <champ id="ras.l11_res_pp.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l11_res_pm" libelle_fr="11. Idem — résidents PM (20 %, 25 %)" libelle_ar="مقيمون، أشخاص معنويون">
+      <champ id="ras.l11_res_pm.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l11_res_pm.taux" colonne="taux" type="rate" role="input" defaut="0.2" valeurs="0.2 0.25"/>
+      <champ id="ras.l11_res_pm.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l11_nres_pp" libelle_fr="11. Idem — non-résidents PP (20 %, 25 %)" libelle_ar="غير مقيمين، أشخاص طبيعيون">
+      <champ id="ras.l11_nres_pp.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l11_nres_pp.taux" colonne="taux" type="rate" role="input" defaut="0.2" valeurs="0.2 0.25"/>
+      <champ id="ras.l11_nres_pp.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l11_nres_pm" libelle_fr="11. Idem — non-résidents PM (20 %, 25 %)" libelle_ar="غير مقيمين، أشخاص معنويون">
+      <champ id="ras.l11_nres_pm.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l11_nres_pm.taux" colonne="taux" type="rate" role="input" defaut="0.2" valeurs="0.2 0.25"/>
+      <champ id="ras.l11_nres_pm.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l12_res_pp" libelle_fr="12. Dividendes — personnes physiques résidentes (10 %, 11,11 %)" libelle_ar="حصص الأسهم — أشخاص طبيعيون مقيمون">
+      <champ id="ras.l12_res_pp.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l12_res_pp.taux" colonne="taux" type="rate" role="input" defaut="0.1" valeurs="0.1 0.1111"/>
+      <champ id="ras.l12_res_pp.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l12_pm_nres" libelle_fr="12. Dividendes — personnes morales et PP non résidentes (10 %, 11,11 %)" libelle_ar="حصص الأسهم — أشخاص معنويون وطبيعيون غير مقيمين">
+      <champ id="ras.l12_pm_nres.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l12_pm_nres.taux" colonne="taux" type="rate" role="input" defaut="0.1" valeurs="0.1 0.1111"/>
+      <champ id="ras.l12_pm_nres.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l13_res_pp" libelle_fr="13. Jetons de présence — résidents PP" libelle_ar="مكافآت أعضاء المجالس — مقيمون، أشخاص طبيعيون">
+      <champ id="ras.l13_res_pp.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l13_res_pp.taux" colonne="taux" type="rate" role="constant" defaut="0.2"/>
+      <champ id="ras.l13_res_pp.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l13_res_pm" libelle_fr="13. Idem — résidents PM" libelle_ar="مقيمون، أشخاص معنويون">
+      <champ id="ras.l13_res_pm.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l13_res_pm.taux" colonne="taux" type="rate" role="constant" defaut="0.2"/>
+      <champ id="ras.l13_res_pm.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l13_nres_pp" libelle_fr="13. Idem — non-résidents PP (20 %, 25 %)" libelle_ar="غير مقيمين، أشخاص طبيعيون">
+      <champ id="ras.l13_nres_pp.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l13_nres_pp.taux" colonne="taux" type="rate" role="input" defaut="0.2" valeurs="0.2 0.25"/>
+      <champ id="ras.l13_nres_pp.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l13_nres_pm" libelle_fr="13. Idem — non-résidents PM (20 %, 25 %)" libelle_ar="غير مقيمين، أشخاص معنويون">
+      <champ id="ras.l13_nres_pm.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l13_nres_pm.taux" colonne="taux" type="rate" role="input" defaut="0.2" valeurs="0.2 0.25"/>
+      <champ id="ras.l13_nres_pm.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l14" libelle_fr="14. Rémunérations occasionnelles hors activité principale" libelle_ar="التأجيرات مقابل عمل وقتي أو ظرفي">
+      <champ id="ras.l14.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l14.taux" colonne="taux" type="rate" role="constant" defaut="0.15"/>
+      <champ id="ras.l14.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l15" libelle_fr="15. Intérêts de prêts payés aux banques non établies (10 %, 11,11 %)" libelle_ar="فوائد القروض للمؤسسات البنكية غير المستقرة">
+      <champ id="ras.l15.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l15.taux" colonne="taux" type="rate" role="input" defaut="0.1" valeurs="0.1 0.1111"/>
+      <champ id="ras.l15.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l16_res" libelle_fr="16. Prix de cession d'immeubles — résidents ou établis" libelle_ar="سعر التفويت في العقارات — مقيمون أو مستقرون">
+      <champ id="ras.l16_res.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l16_res.taux" colonne="taux" type="rate" role="constant" defaut="0.025"/>
+      <champ id="ras.l16_res.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l16_nres_pp" libelle_fr="16. Idem — non-résidents PP (2,5 %, 2,56 %)" libelle_ar="غير مقيمين، أشخاص طبيعيون">
+      <champ id="ras.l16_nres_pp.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l16_nres_pp.taux" colonne="taux" type="rate" role="input" defaut="0.025" valeurs="0.025 0.0256"/>
+      <champ id="ras.l16_nres_pp.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l16_nres_pm" libelle_fr="16. Idem — non-résidents PM non établies (15 %, 17,64 %)" libelle_ar="أشخاص معنويون غير مستقرين">
+      <champ id="ras.l16_nres_pm.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l16_nres_pm.taux" colonne="taux" type="rate" role="input" defaut="0.15" valeurs="0.15 0.1764"/>
+      <champ id="ras.l16_nres_pm.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l17_is20" libelle_fr="17. Achats ≥ 1 000 DT TTC — entreprises à l'IS 20 %" libelle_ar="الاقتناءات ≥ 1000 د — مؤسسات خاضعة للضريبة بنسبة 20%">
+      <champ id="ras.l17_is20.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l17_is20.taux" colonne="taux" type="rate" role="constant" defaut="0.01"/>
+      <champ id="ras.l17_is20.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l17_is10" libelle_fr="17. Idem — entreprises à l'IS 10 %" libelle_ar="مؤسسات خاضعة للضريبة بنسبة 10%">
+      <champ id="ras.l17_is10.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l17_is10.taux" colonne="taux" type="rate" role="constant" defaut="0.005"/>
+      <champ id="ras.l17_is10.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l17_indiv23" libelle_fr="17. Idem — entreprises individuelles bénéficiant de la déduction des 2/3" libelle_ar="مؤسسات فردية منتفعة بطرح ثلثي المداخيل">
+      <champ id="ras.l17_indiv23.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l17_indiv23.taux" colonne="taux" type="rate" role="constant" defaut="0.005"/>
+      <champ id="ras.l17_indiv23.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l17_autres" libelle_fr="17. Idem — autres entreprises" libelle_ar="مؤسسات أخرى">
+      <champ id="ras.l17_autres.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l17_autres.taux" colonne="taux" type="rate" role="constant" defaut="0.015"/>
+      <champ id="ras.l17_autres.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l18" libelle_fr="18. Retenue TVA — paiements ≥ 1 000 DT par l'État et organismes publics" libelle_ar="الخصم بعنوان أ.ق.م — المصالح العمومية">
+      <champ id="ras.l18.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l18.taux" colonne="taux" type="rate" role="constant" defaut="0.25"/>
+      <champ id="ras.l18.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l19" libelle_fr="19. Retenue TVA — opérations avec des personnes non établies" libelle_ar="الخصم بعنوان أ.ق.م — أشخاص ليست لهم مؤسسة بتونس">
+      <champ id="ras.l19.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l19.taux" colonne="taux" type="rate" role="constant" defaut="1.0"/>
+      <champ id="ras.l19.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l20" libelle_fr="20. Non-résidents établis : travaux ≤ 6 mois (5/10/15 %, prise en charge 5,26/11,11/17,64 %)" libelle_ar="غير المقيمين المستقرين — أشغال لا تتجاوز 6 أشهر">
+      <champ id="ras.l20.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l20.taux" colonne="taux" type="rate" role="input" defaut="0.05" valeurs="0.05 0.1 0.15 0.0526 0.1111 0.1764"/>
+      <champ id="ras.l20.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l21_paradis" libelle_fr="21. Établissements stables non déclarés — pays à régime privilégié (25 %, 33,33 %)" libelle_ar="منشآت دائمة — بلد ذو نظام جبائي تفاضلي">
+      <champ id="ras.l21_paradis.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l21_paradis.taux" colonne="taux" type="rate" role="input" defaut="0.25" valeurs="0.25 0.3333"/>
+      <champ id="ras.l21_paradis.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l21_autres" libelle_fr="21. Idem — autres (15 %, 17,64 %)" libelle_ar="منشآت دائمة أخرى">
+      <champ id="ras.l21_autres.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l21_autres.taux" colonne="taux" type="rate" role="input" defaut="0.15" valeurs="0.15 0.1764"/>
+      <champ id="ras.l21_autres.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l22" libelle_fr="22. Avance sur ventes aux forfaitaires" libelle_ar="التسبقة على البيوعات للخاضعين للنظام التقديري">
+      <champ id="ras.l22.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l22.taux" colonne="taux" type="rate" role="constant" defaut="0.01"/>
+      <champ id="ras.l22.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l23" libelle_fr="23. Avance sur ventes de vins, bière et boissons alcoolisées" libelle_ar="التسبقة على بيوعات الخمور والجعة">
+      <champ id="ras.l23.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l23.taux" colonne="taux" type="rate" role="constant" defaut="0.05"/>
+      <champ id="ras.l23.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l24_pp" libelle_fr="24. Plus-values de cession de titres — non-résidents PP (10 %, 11,11 %)" libelle_ar="القيمة الزائدة — غير مقيمين، أشخاص طبيعيون">
+      <champ id="ras.l24_pp.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l24_pp.taux" colonne="taux" type="rate" role="input" defaut="0.1" valeurs="0.1 0.1111"/>
+      <champ id="ras.l24_pp.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l24_pm" libelle_fr="24. Idem — non-résidents PM (20 %, 25 %)" libelle_ar="القيمة الزائدة — غير مقيمين، أشخاص معنويون">
+      <champ id="ras.l24_pm.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l24_pm.taux" colonne="taux" type="rate" role="input" defaut="0.2" valeurs="0.2 0.25"/>
+      <champ id="ras.l24_pm.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l25_pp" libelle_fr="25. Autres rémunérations aux non-résidents — PP (15 %, 17,64 %)" libelle_ar="المكافآت الأخرى لغير المقيمين — أشخاص طبيعيون">
+      <champ id="ras.l25_pp.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l25_pp.taux" colonne="taux" type="rate" role="input" defaut="0.15" valeurs="0.15 0.1764"/>
+      <champ id="ras.l25_pp.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l25_pm" libelle_fr="25. Idem — PM (15 %, 17,64 %)" libelle_ar="أشخاص معنويون">
+      <champ id="ras.l25_pm.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l25_pm.taux" colonne="taux" type="rate" role="input" defaut="0.15" valeurs="0.15 0.1764"/>
+      <champ id="ras.l25_pm.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l26" libelle_fr="26. Rémunérations aux résidents de pays à régime privilégié (25 %, 33,33 %)" libelle_ar="المكافآت لمقيمين ببلد ذي نظام جبائي تفاضلي">
+      <champ id="ras.l26.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l26.taux" colonne="taux" type="rate" role="input" defaut="0.25" valeurs="0.25 0.3333"/>
+      <champ id="ras.l26.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l27_pp" libelle_fr="27. Commissions des distributeurs agréés télécom — PP" libelle_ar="عمولة الموزعين المعتمدين — أشخاص طبيعيون">
+      <champ id="ras.l27_pp.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l27_pp.taux" colonne="taux" type="rate" role="constant" defaut="0.015"/>
+      <champ id="ras.l27_pp.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l27_pm" libelle_fr="27. Idem — PM" libelle_ar="أشخاص معنويون">
+      <champ id="ras.l27_pm.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l27_pm.taux" colonne="taux" type="rate" role="constant" defaut="0.01"/>
+      <champ id="ras.l27_pm.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l28" libelle_fr="28. Retenue au titre des droits d'enregistrement des marchés publics" libelle_ar="الخصم بعنوان معاليم تسجيل الصفقات العمومية">
+      <champ id="ras.l28.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l28.montant" colonne="montant" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="ras.l29" libelle_fr="29. Gains de jeux, paris et loteries (25 %, 33,33 %)" libelle_ar="المبالغ المتأتية من ألعاب الرهان والحظ">
+      <champ id="ras.l29.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l29.taux" colonne="taux" type="rate" role="input" defaut="0.25" valeurs="0.25 0.3333"/>
+      <champ id="ras.l29.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l30" libelle_fr="30. Ventes aux distributeurs ≤ 20 000 DT/an" libelle_ar="بيوعات لفائدة المتدخلين في التوزيع">
+      <champ id="ras.l30.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l30.taux" colonne="taux" type="rate" role="constant" defaut="0.03"/>
+      <champ id="ras.l30.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.l31" libelle_fr="31. Montants reversés par les prestataires de livraison (vendeurs sans matricule)" libelle_ar="المبالغ المدفوعة من مسدي خدمات التوصيل">
+      <champ id="ras.l31.base" colonne="base" type="decimal" role="input"/>
+      <champ id="ras.l31.taux" colonne="taux" type="rate" role="constant" defaut="0.03"/>
+      <champ id="ras.l31.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="ras.total" libelle_fr="Total retenue à la source" libelle_ar="المجموع">
+      <champ id="ras.total.montant" colonne="montant" type="decimal" role="computed"/>
+    </ligne>
+  </section>
+  <section id="tfp" titre_fr="Taxe de formation professionnelle" titre_ar="الأداء على التكوين المهني" pageFormulaire="4" toujoursIncluse="false">
+    <ligne id="tfp.option_avance" libelle_fr="Option pour l'avance sur TFP (oui/non)" libelle_ar="الانتفاع بالتسبقة">
+      <champ id="tfp.option_avance.valeur" colonne="valeur" type="bool" role="input"/>
+    </ligne>
+    <ligne id="tfp.industrie" libelle_fr="Industries manufacturières" libelle_ar="الصناعات المعملية">
+      <champ id="tfp.industrie.base" colonne="base" type="decimal" role="input"/>
+      <champ id="tfp.industrie.taux" colonne="taux" type="rate" role="constant" defaut="0.01"/>
+      <champ id="tfp.industrie.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="tfp.autres" libelle_fr="Autres activités" libelle_ar="الأنشطة الأخرى">
+      <champ id="tfp.autres.base" colonne="base" type="decimal" role="input"/>
+      <champ id="tfp.autres.taux" colonne="taux" type="rate" role="constant" defaut="0.02"/>
+      <champ id="tfp.autres.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="tfp.ded_avance" libelle_fr="Déduction de l'avance" libelle_ar="طرح مبلغ التسبقة">
+      <champ id="tfp.ded_avance.deductible" colonne="deductible" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="tfp.ded_excedent_avance" libelle_fr="Déduction de l'excédent d'avance non imputé" libelle_ar="طرح فائض التسبقة">
+      <champ id="tfp.ded_excedent_avance.deductible" colonne="deductible" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="tfp.ded_ristournes" libelle_fr="Déduction des ristournes non imputées" libelle_ar="طرح العائدات التي لم يتسن طرحها">
+      <champ id="tfp.ded_ristournes.deductible" colonne="deductible" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="tfp.ded_supp" libelle_fr="Montants supplémentaires à déduire (avance ou ristournes)" libelle_ar="مبالغ إضافية للطرح">
+      <champ id="tfp.ded_supp.deductible" colonne="deductible" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="tfp.ded_excedent_ristournes" libelle_fr="Montants à déduire de l'excédent de ristournes" libelle_ar="مبالغ للطرح من فائض العائدات">
+      <champ id="tfp.ded_excedent_ristournes.deductible" colonne="deductible" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="tfp.total" libelle_fr="Total" libelle_ar="المجموع">
+      <champ id="tfp.total.du" colonne="du" type="decimal" role="computed"/>
+      <champ id="tfp.total.deductible" colonne="deductible" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="tfp.reste" libelle_fr="Reste (I − II) — montant" libelle_ar="الباقي (I)-(II)">
+      <champ id="tfp.reste.valeur" colonne="valeur" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="tfp.reste_sens" libelle_fr="Reste — sens (B = dû, F = excédent)" libelle_ar="مستوجب (ب) أو فائض (ف)">
+      <champ id="tfp.reste_sens.valeur" colonne="valeur" type="enum" role="computed" valeurs="B F"/>
+    </ligne>
+    <ligne id="tfp.epuisement_avance" libelle_fr="Épuisement ou renonciation à l'avance (oui/non)" libelle_ar="استنفاذ طرح التسبقة أو التخلي عنها">
+      <champ id="tfp.epuisement_avance.valeur" colonne="valeur" type="bool" role="input"/>
+    </ligne>
+    <ligne id="tfp.decision_date" libelle_fr="Décision sur montants définitifs : date de réception" libelle_ar="تاريخ استلام مقرر المصادقة">
+      <champ id="tfp.decision_date.valeur" colonne="valeur" type="date" role="input"/>
+    </ligne>
+    <ligne id="tfp.decision" libelle_fr="Décision : acceptation ou refus" libelle_ar="قبول / رفض">
+      <champ id="tfp.decision.valeur" colonne="valeur" type="enum" role="input" valeurs="acceptation refus"/>
+    </ligne>
+    <ligne id="tfp.exoneree" libelle_fr="Entreprise exonérée (oui/non)" libelle_ar="مؤسسة معفاة">
+      <champ id="tfp.exoneree.valeur" colonne="valeur" type="bool" role="input"/>
+    </ligne>
+  </section>
+  <section id="foprolos" titre_fr="Contribution au FOPROLOS" titre_ar="المساهمة في صندوق النهوض بالمسكن لفائدة الأجراء" pageFormulaire="4" toujoursIncluse="false">
+    <ligne id="foprolos.exoneree" libelle_fr="Entreprise exonérée (oui/non)" libelle_ar="مؤسسة معفاة">
+      <champ id="foprolos.exoneree.valeur" colonne="valeur" type="bool" role="input"/>
+    </ligne>
+    <ligne id="foprolos.contribution" libelle_fr="Contribution" libelle_ar="المساهمة">
+      <champ id="foprolos.contribution.base" colonne="base" type="decimal" role="input"/>
+      <champ id="foprolos.contribution.taux" colonne="taux" type="rate" role="constant" defaut="0.01"/>
+      <champ id="foprolos.contribution.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+  </section>
+  <section id="dc" titre_fr="Droit de consommation" titre_ar="المعلوم على الاستهلاك" pageFormulaire="5" toujoursIncluse="false">
+    <ligne id="dc.ca1" libelle_fr="Chiffre d'affaires hors DC et TVA — ligne 1" libelle_ar="رقم المعاملات دون اعتبار المعلوم والأداء">
+      <champ id="dc.ca1.montant" colonne="montant" type="decimal" role="input"/>
+      <champ id="dc.ca1.taux" colonne="taux" type="rate" role="input"/>
+      <champ id="dc.ca1.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="dc.ca2" libelle_fr="Chiffre d'affaires hors DC et TVA — ligne 2" libelle_ar="رقم المعاملات دون اعتبار المعلوم والأداء">
+      <champ id="dc.ca2.montant" colonne="montant" type="decimal" role="input"/>
+      <champ id="dc.ca2.taux" colonne="taux" type="rate" role="input"/>
+      <champ id="dc.ca2.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="dc.ca3" libelle_fr="Chiffre d'affaires hors DC et TVA — ligne 3" libelle_ar="رقم المعاملات دون اعتبار المعلوم والأداء">
+      <champ id="dc.ca3.montant" colonne="montant" type="decimal" role="input"/>
+      <champ id="dc.ca3.taux" colonne="taux" type="rate" role="input"/>
+      <champ id="dc.ca3.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="dc.achats_locaux" libelle_fr="Achats locaux" libelle_ar="شراءات محلية">
+      <champ id="dc.achats_locaux.montant" colonne="montant" type="decimal" role="input"/>
+      <champ id="dc.achats_locaux.taux" colonne="taux" type="rate" role="input"/>
+      <champ id="dc.achats_locaux.deductible" colonne="deductible" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="dc.achats_importes" libelle_fr="Achats importés" libelle_ar="شراءات موردة">
+      <champ id="dc.achats_importes.montant" colonne="montant" type="decimal" role="input"/>
+      <champ id="dc.achats_importes.taux" colonne="taux" type="rate" role="input"/>
+      <champ id="dc.achats_importes.deductible" colonne="deductible" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="dc.total" libelle_fr="Total" libelle_ar="المجموع">
+      <champ id="dc.total.du" colonne="du" type="decimal" role="computed"/>
+      <champ id="dc.total.deductible" colonne="deductible" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="dc.reste" libelle_fr="Reste (I − II)" libelle_ar="الباقي">
+      <champ id="dc.reste.valeur" colonne="valeur" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="dc.excedent_precedent" libelle_fr="Excédent du mois précédent" libelle_ar="الفائض من الشهر السابق">
+      <champ id="dc.excedent_precedent.valeur" colonne="valeur" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="dc.montant_restitue" libelle_fr="Montant restitué (rectificatives uniquement)" libelle_ar="المبالغ المسترجعة">
+      <champ id="dc.montant_restitue.valeur" colonne="valeur" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="dc.reste_final" libelle_fr="Reste dû ou excédent final — montant" libelle_ar="الباقي المستوجب أو الفائض">
+      <champ id="dc.reste_final.valeur" colonne="valeur" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="dc.reste_final_sens" libelle_fr="Reste final — sens (B/F)" libelle_ar="ب أو ف">
+      <champ id="dc.reste_final_sens.valeur" colonne="valeur" type="enum" role="computed" valeurs="B F"/>
+    </ligne>
+  </section>
+  <section id="tva" titre_fr="Taxe sur la valeur ajoutée" titre_ar="الأداء على القيمة المضافة" pageFormulaire="5" toujoursIncluse="false">
+    <ligne id="tva.ca_7" libelle_fr="CA soumis hors TVA — 7 %" libelle_ar="رقم المعاملات الخاضع — 7%">
+      <champ id="tva.ca_7.base" colonne="base" type="decimal" role="input"/>
+      <champ id="tva.ca_7.taux" colonne="taux" type="rate" role="constant" defaut="0.07"/>
+      <champ id="tva.ca_7.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="tva.ca_13" libelle_fr="CA soumis hors TVA — 13 %" libelle_ar="رقم المعاملات الخاضع — 13%">
+      <champ id="tva.ca_13.base" colonne="base" type="decimal" role="input"/>
+      <champ id="tva.ca_13.taux" colonne="taux" type="rate" role="constant" defaut="0.13"/>
+      <champ id="tva.ca_13.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="tva.ca_19" libelle_fr="CA soumis hors TVA — 19 %" libelle_ar="رقم المعاملات الخاضع — 19%">
+      <champ id="tva.ca_19.base" colonne="base" type="decimal" role="input"/>
+      <champ id="tva.ca_19.taux" colonne="taux" type="rate" role="constant" defaut="0.19"/>
+      <champ id="tva.ca_19.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="tva.ca_autre1" libelle_fr="CA soumis — autre taux 1 (6 %, 12 %, 18 %)" libelle_ar="رقم المعاملات — نسبة أخرى">
+      <champ id="tva.ca_autre1.base" colonne="base" type="decimal" role="input"/>
+      <champ id="tva.ca_autre1.taux" colonne="taux" type="rate" role="input" valeurs="0.06 0.12 0.18"/>
+      <champ id="tva.ca_autre1.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="tva.ca_autre2" libelle_fr="CA soumis — autre taux 2 (6 %, 12 %, 18 %)" libelle_ar="رقم المعاملات — نسبة أخرى">
+      <champ id="tva.ca_autre2.base" colonne="base" type="decimal" role="input"/>
+      <champ id="tva.ca_autre2.taux" colonne="taux" type="rate" role="input" valeurs="0.06 0.12 0.18"/>
+      <champ id="tva.ca_autre2.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="tva.ca_autre3" libelle_fr="CA soumis — autre taux 3 (6 %, 12 %, 18 %)" libelle_ar="رقم المعاملات — نسبة أخرى">
+      <champ id="tva.ca_autre3.base" colonne="base" type="decimal" role="input"/>
+      <champ id="tva.ca_autre3.taux" colonne="taux" type="rate" role="input" valeurs="0.06 0.12 0.18"/>
+      <champ id="tva.ca_autre3.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="tva.livraisons_soi" libelle_fr="Livraisons à soi-même" libelle_ar="عمليات التسليم للنفس">
+      <champ id="tva.livraisons_soi.base" colonne="base" type="decimal" role="input"/>
+      <champ id="tva.livraisons_soi.du" colonne="du" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="tva.ach_immeubles" libelle_fr="Achats d'immeubles" libelle_ar="شراء عقارات">
+      <champ id="tva.ach_immeubles.base" colonne="base" type="decimal" role="input"/>
+      <champ id="tva.ach_immeubles.deductible" colonne="deductible" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="tva.ach_equip_local" libelle_fr="Achats d'équipements — locaux" libelle_ar="شراء معدات — محلية">
+      <champ id="tva.ach_equip_local.base" colonne="base" type="decimal" role="input"/>
+      <champ id="tva.ach_equip_local.deductible" colonne="deductible" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="tva.ach_equip_import" libelle_fr="Achats d'équipements — importés" libelle_ar="شراء معدات — موردة">
+      <champ id="tva.ach_equip_import.base" colonne="base" type="decimal" role="input"/>
+      <champ id="tva.ach_equip_import.deductible" colonne="deductible" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="tva.ach_autres_local" libelle_fr="Autres achats — locaux" libelle_ar="شراءات أخرى — محلية">
+      <champ id="tva.ach_autres_local.base" colonne="base" type="decimal" role="input"/>
+      <champ id="tva.ach_autres_local.deductible" colonne="deductible" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="tva.ach_autres_import" libelle_fr="Autres achats — importés" libelle_ar="شراءات أخرى — موردة">
+      <champ id="tva.ach_autres_import.base" colonne="base" type="decimal" role="input"/>
+      <champ id="tva.ach_autres_import.deductible" colonne="deductible" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="tva.ded_ras25" libelle_fr="Autres déductions : TVA retenue à 25 % (paiements publics ≥ 1 000 DT)" libelle_ar="أ.ق.م المستوجب على المبالغ ≥ 1000 د">
+      <champ id="tva.ded_ras25.base" colonne="base" type="decimal" role="input"/>
+      <champ id="tva.ded_ras25.taux" colonne="taux" type="rate" role="constant" defaut="0.25"/>
+      <champ id="tva.ded_ras25.deductible" colonne="deductible" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="tva.ded_ras100" libelle_fr="Autres déductions : TVA 100 % (non-établis)" libelle_ar="أ.ق.م على العمليات مع غير المستقرين">
+      <champ id="tva.ded_ras100.base" colonne="base" type="decimal" role="input"/>
+      <champ id="tva.ded_ras100.taux" colonne="taux" type="rate" role="constant" defaut="1.0"/>
+      <champ id="tva.ded_ras100.deductible" colonne="deductible" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="tva.ded_forfait_transport" libelle_fr="Autres déductions : TVA forfaitaire sur moyens de transport" libelle_ar="أ.ق.م تقديري على وسائل النقل">
+      <champ id="tva.ded_forfait_transport.base" colonne="base" type="decimal" role="input"/>
+      <champ id="tva.ded_forfait_transport.deductible" colonne="deductible" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="tva.ded_livraisons_soi" libelle_fr="Autres déductions : livraisons à soi-même" libelle_ar="عمليات التسليم للنفس">
+      <champ id="tva.ded_livraisons_soi.base" colonne="base" type="decimal" role="input"/>
+      <champ id="tva.ded_livraisons_soi.deductible" colonne="deductible" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="tva.reg_annulation" libelle_fr="Régularisation : déduction supplémentaire (résiliation, annulation)" libelle_ar="طرح إضافي — الفسخ والإلغاء">
+      <champ id="tva.reg_annulation.deductible" colonne="deductible" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="tva.reg_autres" libelle_fr="Régularisation : déduction supplémentaire (autres)" libelle_ar="طرح إضافي — عمليات أخرى">
+      <champ id="tva.reg_autres.deductible" colonne="deductible" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="tva.reg_reversement" libelle_fr="Régularisation : reversement" libelle_ar="إعادة دفع">
+      <champ id="tva.reg_reversement.du" colonne="du" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="tva.total" libelle_fr="Total" libelle_ar="المجموع">
+      <champ id="tva.total.du" colonne="du" type="decimal" role="computed"/>
+      <champ id="tva.total.deductible" colonne="deductible" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="tva.reste" libelle_fr="Reste (I − II)" libelle_ar="الباقي">
+      <champ id="tva.reste.valeur" colonne="valeur" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="tva.excedent_precedent" libelle_fr="Excédent (crédit) du mois précédent" libelle_ar="الفائض من الشهر السابق">
+      <champ id="tva.excedent_precedent.valeur" colonne="valeur" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="tva.montant_restitue" libelle_fr="Montant restitué (rectificatives uniquement)" libelle_ar="المبلغ المسترجع">
+      <champ id="tva.montant_restitue.valeur" colonne="valeur" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="tva.reste_final" libelle_fr="TVA due ou crédit à reporter — montant" libelle_ar="الباقي المستوجب أو الفائض">
+      <champ id="tva.reste_final.valeur" colonne="valeur" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="tva.reste_final_sens" libelle_fr="Sens (B = dû, F = crédit)" libelle_ar="ب أو ف">
+      <champ id="tva.reste_final_sens.valeur" colonne="valeur" type="enum" role="computed" valeurs="B F"/>
+    </ligne>
+    <tableau id="etab_achats" titre_fr="Établissements secondaires — achats ouvrant droit à déduction" titre_ar="الفروع الثانوية — الشراءات" repetable="true">
+      <colonnes>
+        <colonne cle="num_filiale" libelle_fr="N° établissement (0 = siège)" type="text" role="input"/>
+        <colonne cle="local_equip" libelle_fr="Achats locaux — équipements" type="decimal" role="input"/>
+        <colonne cle="local_autres" libelle_fr="Achats locaux — autres" type="decimal" role="input"/>
+        <colonne cle="local_total" libelle_fr="Total locaux" type="decimal" role="computed" formule="local_equip+local_autres"/>
+        <colonne cle="import_equip" libelle_fr="Achats importés — équipements" type="decimal" role="input"/>
+        <colonne cle="import_autres" libelle_fr="Achats importés — autres" type="decimal" role="input"/>
+        <colonne cle="import_total" libelle_fr="Total importés" type="decimal" role="computed" formule="import_equip+import_autres"/>
+        <colonne cle="tva_deductible" libelle_fr="TVA déductible" type="decimal" role="input"/>
+      </colonnes>
+      <lignes><!-- 0..n : <ligne n="1"><cellule cle="...">valeur</cellule>...</ligne> --></lignes>
+    </tableau>
+    <tableau id="etab_ca" titre_fr="Établissements secondaires — CA soumis à la TVA" titre_ar="الفروع الثانوية — رقم المعاملات" repetable="true">
+      <colonnes>
+        <colonne cle="num_filiale" libelle_fr="N° établissement (0 = siège)" type="text" role="input"/>
+        <colonne cle="ca_7" libelle_fr="CA HT 7 %" type="decimal" role="input"/>
+        <colonne cle="ca_13" libelle_fr="CA HT 13 %" type="decimal" role="input"/>
+        <colonne cle="ca_19" libelle_fr="CA HT 19 %" type="decimal" role="input"/>
+        <colonne cle="ca_autres" libelle_fr="CA HT autres taux" type="decimal" role="input"/>
+        <colonne cle="total" libelle_fr="Total HT" type="decimal" role="computed" formule="ca_7+ca_13+ca_19+ca_autres"/>
+        <colonne cle="tva_due" libelle_fr="TVA due" type="decimal" role="input"/>
+      </colonnes>
+      <lignes><!-- 0..n : <ligne n="1"><cellule cle="...">valeur</cellule>...</ligne> --></lignes>
+    </tableau>
+  </section>
+  <section id="tva_comp" titre_fr="TVA : remboursement suspendu, prorata, autres renseignements" titre_ar="أ.ق.م: الاسترجاع، نسبة الطرح، إرشادات أخرى" pageFormulaire="6" toujoursIncluse="false">
+    <ligne id="tva_comp.susp_III" libelle_fr="Excédent dont le remboursement est demandé et le droit à déduction suspendu ce mois (III)" libelle_ar="فائض الأداء المطلوب استرجاعه خلال الشهر (III)">
+      <champ id="tva_comp.susp_III.valeur" colonne="valeur" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="tva_comp.susp_IV" libelle_fr="Montant restitué de cet excédent (IV)" libelle_ar="المبلغ الذي تم استرجاعه (IV)">
+      <champ id="tva_comp.susp_IV.valeur" colonne="valeur" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="tva_comp.susp_V" libelle_fr="Reliquat suspendu des mois précédents (V)" libelle_ar="الباقي من الأشهر السابقة (V)">
+      <champ id="tva_comp.susp_V.valeur" colonne="valeur" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="tva_comp.susp_VI" libelle_fr="Excédent dont le droit à déduction est rétabli après 90 jours (VI)" libelle_ar="مبلغ الفائض المعني باسترجاع حق الطرح (VI)">
+      <champ id="tva_comp.susp_VI.valeur" colonne="valeur" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="tva_comp.susp_VII" libelle_fr="Reliquat suspendu (VII) = (III ou V) − (IV + VI)" libelle_ar="الباقي (VII)">
+      <champ id="tva_comp.susp_VII.valeur" colonne="valeur" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="tva_comp.susp_sens" libelle_fr="Sens (B/F)" libelle_ar="ب أو ف">
+      <champ id="tva_comp.susp_sens.valeur" colonne="valeur" type="enum" role="input" valeurs="B F"/>
+    </ligne>
+    <ligne id="tva_comp.prorata_courant" libelle_fr="Prorata de déduction — exercice en cours" libelle_ar="نسبة الطرح — السنة الجارية">
+      <champ id="tva_comp.prorata_courant.valeur" colonne="valeur" type="rate" role="input"/>
+    </ligne>
+    <ligne id="tva_comp.prorata_precedent" libelle_fr="Prorata de déduction — exercice précédent" libelle_ar="نسبة الطرح — السنة الفارطة">
+      <champ id="tva_comp.prorata_precedent.valeur" colonne="valeur" type="rate" role="input"/>
+    </ligne>
+    <ligne id="tva_comp.prorata_ecart" libelle_fr="Prorata — écart" libelle_ar="الفارق">
+      <champ id="tva_comp.prorata_ecart.valeur" colonne="valeur" type="rate" role="computed"/>
+    </ligne>
+    <ligne id="tva_comp.ach_suspension" libelle_fr="Autres renseignements : Achats en suspension de TVA" libelle_ar="شراءات بتوقيف العمل بالأداء">
+      <champ id="tva_comp.ach_suspension.montant" colonne="montant" type="decimal" role="input"/>
+      <champ id="tva_comp.ach_suspension.deductible" colonne="deductible" type="decimal" role="input"/>
+      <champ id="tva_comp.ach_suspension.du" colonne="du" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="tva_comp.ach_suspension_marches" libelle_fr="Autres renseignements : Achats en suspension — marchés à l'étranger ≥ 3 MDT" libelle_ar="شراءات بتوقيف العمل — صفقات الخارج">
+      <champ id="tva_comp.ach_suspension_marches.montant" colonne="montant" type="decimal" role="input"/>
+      <champ id="tva_comp.ach_suspension_marches.deductible" colonne="deductible" type="decimal" role="input"/>
+      <champ id="tva_comp.ach_suspension_marches.du" colonne="du" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="tva_comp.ach_exoneres" libelle_fr="Autres renseignements : Achats exonérés" libelle_ar="شراءات معفاة">
+      <champ id="tva_comp.ach_exoneres.montant" colonne="montant" type="decimal" role="input"/>
+      <champ id="tva_comp.ach_exoneres.deductible" colonne="deductible" type="decimal" role="input"/>
+      <champ id="tva_comp.ach_exoneres.du" colonne="du" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="tva_comp.ach_non_assujettis" libelle_fr="Autres renseignements : Achats auprès de non-assujettis" libelle_ar="شراءات لدى غير الخاضعين">
+      <champ id="tva_comp.ach_non_assujettis.montant" colonne="montant" type="decimal" role="input"/>
+      <champ id="tva_comp.ach_non_assujettis.deductible" colonne="deductible" type="decimal" role="input"/>
+      <champ id="tva_comp.ach_non_assujettis.du" colonne="du" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="tva_comp.ach_sans_deduction" libelle_fr="Autres renseignements : Autres achats soumis sans droit à déduction" libelle_ar="شراءات خاضعة لا تنتفع بحق الطرح">
+      <champ id="tva_comp.ach_sans_deduction.montant" colonne="montant" type="decimal" role="input"/>
+      <champ id="tva_comp.ach_sans_deduction.deductible" colonne="deductible" type="decimal" role="input"/>
+      <champ id="tva_comp.ach_sans_deduction.du" colonne="du" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="tva_comp.exportations" libelle_fr="Autres renseignements : Exportations de biens et services" libelle_ar="تصدير بضائع وخدمات">
+      <champ id="tva_comp.exportations.montant" colonne="montant" type="decimal" role="input"/>
+      <champ id="tva_comp.exportations.deductible" colonne="deductible" type="decimal" role="input"/>
+      <champ id="tva_comp.exportations.du" colonne="du" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="tva_comp.ventes_suspension" libelle_fr="Autres renseignements : Ventes en suspension de TVA" libelle_ar="بيوعات بتوقيف العمل بالأداء">
+      <champ id="tva_comp.ventes_suspension.montant" colonne="montant" type="decimal" role="input"/>
+      <champ id="tva_comp.ventes_suspension.deductible" colonne="deductible" type="decimal" role="input"/>
+      <champ id="tva_comp.ventes_suspension.du" colonne="du" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="tva_comp.ca_exonere" libelle_fr="Autres renseignements : Chiffre d'affaires exonéré" libelle_ar="رقم المعاملات المعفى">
+      <champ id="tva_comp.ca_exonere.montant" colonne="montant" type="decimal" role="input"/>
+      <champ id="tva_comp.ca_exonere.deductible" colonne="deductible" type="decimal" role="input"/>
+      <champ id="tva_comp.ca_exonere.du" colonne="du" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="tva_comp.ventes_quai" libelle_fr="Autres renseignements : Ventes à quai" libelle_ar="التفويت على الرصيف">
+      <champ id="tva_comp.ventes_quai.montant" colonne="montant" type="decimal" role="input"/>
+      <champ id="tva_comp.ventes_quai.deductible" colonne="deductible" type="decimal" role="input"/>
+      <champ id="tva_comp.ventes_quai.du" colonne="du" type="decimal" role="input"/>
+    </ligne>
+  </section>
+  <section id="autres" titre_fr="Autres taxes" titre_ar="معاليم أخرى" pageFormulaire="6-7" toujoursIncluse="false">
+    <ligne id="autres.fodec_professionnel" libelle_fr="1. FODEC — taxe professionnelle (CA HT)" libelle_ar="المعلوم المهني">
+      <champ id="autres.fodec_professionnel.base" colonne="base" type="decimal" role="input"/>
+      <champ id="autres.fodec_professionnel.taux" colonne="taux" type="rate" role="constant" defaut="0.01"/>
+      <champ id="autres.fodec_professionnel.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="autres.fodec_conserves" libelle_fr="1. FODEC — conserves alimentaires" libelle_ar="المعلوم على المصبرات الغذائية">
+      <champ id="autres.fodec_conserves.base" colonne="base" type="decimal" role="input"/>
+      <champ id="autres.fodec_conserves.taux" colonne="taux" type="rate" role="constant" defaut="0.01"/>
+      <champ id="autres.fodec_conserves.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="autres.agri_peche" libelle_fr="2. Fonds agricole — produits de la pêche" libelle_ar="منتوجات الصيد البحري">
+      <champ id="autres.agri_peche.base" colonne="base" type="decimal" role="input"/>
+      <champ id="autres.agri_peche.taux" colonne="taux" type="rate" role="constant" defaut="0.02"/>
+      <champ id="autres.agri_peche.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="autres.agri_legumineuses" libelle_fr="2. Fonds agricole — légumineuses et soja" libelle_ar="القطانيا والصوجا">
+      <champ id="autres.agri_legumineuses.base" colonne="base" type="decimal" role="input"/>
+      <champ id="autres.agri_legumineuses.taux" colonne="taux" type="rate" role="constant" defaut="0.025"/>
+      <champ id="autres.agri_legumineuses.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="autres.agri_fruits_legumes" libelle_fr="2. Fonds agricole — fruits et légumes" libelle_ar="الخضر والغلال">
+      <champ id="autres.agri_fruits_legumes.base" colonne="base" type="decimal" role="input"/>
+      <champ id="autres.agri_fruits_legumes.taux" colonne="taux" type="rate" role="constant" defaut="0.02"/>
+      <champ id="autres.agri_fruits_legumes.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="autres.agri_viandes" libelle_fr="2. Fonds agricole — viandes" libelle_ar="اللحوم">
+      <champ id="autres.agri_viandes.base" colonne="base" type="decimal" role="input"/>
+      <champ id="autres.agri_viandes.taux" colonne="taux" type="unit_rate" role="constant" defaut="0.05"/>
+      <champ id="autres.agri_viandes.unite" colonne="unite" type="text" role="constant" defaut="D/kg"/>
+      <champ id="autres.agri_viandes.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="autres.tour_etablissements" libelle_fr="3. Fonds tourisme — établissements et restaurants classés" libelle_ar="المؤسسات السياحية">
+      <champ id="autres.tour_etablissements.base" colonne="base" type="decimal" role="input"/>
+      <champ id="autres.tour_etablissements.taux" colonne="taux" type="rate" role="constant" defaut="0.01"/>
+      <champ id="autres.tour_etablissements.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="autres.tour_vols_premium" libelle_fr="3. Fonds tourisme — vols 1re classe / affaires" libelle_ar="الرحلات درجة أولى أو أعمال">
+      <champ id="autres.tour_vols_premium.base" colonne="base" type="decimal" role="input"/>
+      <champ id="autres.tour_vols_premium.taux" colonne="taux" type="unit_rate" role="constant" defaut="60"/>
+      <champ id="autres.tour_vols_premium.unite" colonne="unite" type="text" role="constant" defaut="D/passager"/>
+      <champ id="autres.tour_vols_premium.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="autres.tour_vols_autres" libelle_fr="3. Fonds tourisme — autres vols" libelle_ar="الرحلات الأخرى">
+      <champ id="autres.tour_vols_autres.base" colonne="base" type="decimal" role="input"/>
+      <champ id="autres.tour_vols_autres.taux" colonne="taux" type="unit_rate" role="constant" defaut="40"/>
+      <champ id="autres.tour_vols_autres.unite" colonne="unite" type="text" role="constant" defaut="D/passager"/>
+      <champ id="autres.tour_vols_autres.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="autres.telecom" libelle_fr="4. Redevance fonds des télécommunications" libelle_ar="الأتاوة لفائدة صندوق المواصلات">
+      <champ id="autres.telecom.base" colonne="base" type="decimal" role="input"/>
+      <champ id="autres.telecom.taux" colonne="taux" type="rate" role="constant" defaut="0.05"/>
+      <champ id="autres.telecom.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="autres.emploi_the_cafe" libelle_fr="5. Fonds emploi — thé et café" libelle_ar="الشاي والقهوة">
+      <champ id="autres.emploi_the_cafe.base" colonne="base" type="decimal" role="input"/>
+      <champ id="autres.emploi_the_cafe.taux" colonne="taux" type="unit_rate" role="constant" defaut="0.15"/>
+      <champ id="autres.emploi_the_cafe.unite" colonne="unite" type="text" role="constant" defaut="D/kg"/>
+      <champ id="autres.emploi_the_cafe.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="autres.emploi_ciment_comp" libelle_fr="5. Fonds emploi — droit compensatoire ciment" libelle_ar="المعلوم التعويضي على الإسمنت">
+      <champ id="autres.emploi_ciment_comp.base" colonne="base" type="decimal" role="input"/>
+      <champ id="autres.emploi_ciment_comp.taux" colonne="taux" type="unit_rate" role="constant" defaut="2"/>
+      <champ id="autres.emploi_ciment_comp.unite" colonne="unite" type="text" role="constant" defaut="D/t"/>
+      <champ id="autres.emploi_ciment_comp.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="autres.emploi_ciment_vente" libelle_fr="5. Fonds emploi — vente de ciment" libelle_ar="المعلوم على بيع الإسمنت">
+      <champ id="autres.emploi_ciment_vente.base" colonne="base" type="decimal" role="input"/>
+      <champ id="autres.emploi_ciment_vente.taux" colonne="taux" type="unit_rate" role="constant" defaut="1"/>
+      <champ id="autres.emploi_ciment_vente.unite" colonne="unite" type="text" role="constant" defaut="D/t"/>
+      <champ id="autres.emploi_ciment_vente.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="autres.tomates_producteurs" libelle_fr="6. Tomates à transformer — producteurs" libelle_ar="مساهمة منتجي الطماطم">
+      <champ id="autres.tomates_producteurs.base" colonne="base" type="decimal" role="input"/>
+      <champ id="autres.tomates_producteurs.taux" colonne="taux" type="unit_rate" role="constant" defaut="0.005"/>
+      <champ id="autres.tomates_producteurs.unite" colonne="unite" type="text" role="constant" defaut="D/kg"/>
+      <champ id="autres.tomates_producteurs.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="autres.tomates_transformateurs" libelle_fr="6. Tomates à transformer — unités de transformation" libelle_ar="مساهمة مستغلي وحدات التحويل">
+      <champ id="autres.tomates_transformateurs.base" colonne="base" type="decimal" role="input"/>
+      <champ id="autres.tomates_transformateurs.taux" colonne="taux" type="unit_rate" role="constant" defaut="0.028"/>
+      <champ id="autres.tomates_transformateurs.unite" colonne="unite" type="text" role="constant" defaut="D/kg"/>
+      <champ id="autres.tomates_transformateurs.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="autres.environnement" libelle_fr="7. Taxe de protection de l'environnement" libelle_ar="المعلوم للمحافظة على البيئة">
+      <champ id="autres.environnement.base" colonne="base" type="decimal" role="input"/>
+      <champ id="autres.environnement.taux" colonne="taux" type="rate" role="constant" defaut="0.07"/>
+      <champ id="autres.environnement.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="autres.energie_climatiseurs" libelle_fr="8. Transition énergétique — climatiseurs" libelle_ar="أجهزة تكييف الهواء">
+      <champ id="autres.energie_climatiseurs.base" colonne="base" type="decimal" role="input"/>
+      <champ id="autres.energie_climatiseurs.taux" colonne="taux" type="unit_rate" role="constant" defaut="10"/>
+      <champ id="autres.energie_climatiseurs.unite" colonne="unite" type="text" role="constant" defaut="D/1000 W"/>
+      <champ id="autres.energie_climatiseurs.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="autres.energie_lampes" libelle_fr="8. Transition énergétique — lampes et tubes" libelle_ar="المصابيح والأنابيب">
+      <champ id="autres.energie_lampes.base" colonne="base" type="decimal" role="input"/>
+      <champ id="autres.energie_lampes.taux" colonne="taux" type="rate" role="constant" defaut="0.6"/>
+      <champ id="autres.energie_lampes.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="autres.energie_produits" libelle_fr="8. Transition énergétique — produits énergétiques consommés" libelle_ar="المنتجات الطاقية المستهلكة">
+      <champ id="autres.energie_produits.base" colonne="base" type="decimal" role="input"/>
+      <champ id="autres.energie_produits.du" colonne="du" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="autres.jeux_en_ligne" libelle_fr="9. Jeux et concours en ligne" libelle_ar="الألعاب والمسابقات عبر وسائل الاتصال">
+      <champ id="autres.jeux_en_ligne.base" colonne="base" type="decimal" role="input"/>
+      <champ id="autres.jeux_en_ligne.taux" colonne="taux" type="rate" role="constant" defaut="0.4"/>
+      <champ id="autres.jeux_en_ligne.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="autres.creation" libelle_fr="10. Fonds d'encouragement à la création" libelle_ar="صندوق التشجيع على الإبداع">
+      <champ id="autres.creation.base" colonne="base" type="decimal" role="input"/>
+      <champ id="autres.creation.taux" colonne="taux" type="rate" role="constant" defaut="0.01"/>
+      <champ id="autres.creation.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="autres.repos_biologique" libelle_fr="11. Fonds du repos biologique (pêche)" libelle_ar="صندوق الراحة البيولوجية">
+      <champ id="autres.repos_biologique.base" colonne="base" type="decimal" role="input"/>
+      <champ id="autres.repos_biologique.taux" colonne="taux" type="rate" role="constant" defaut="0.01"/>
+      <champ id="autres.repos_biologique.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="autres.compensation_3" libelle_fr="12. Redevance de compensation — 3 %" libelle_ar="أتاوة الدعم 3%">
+      <champ id="autres.compensation_3.base" colonne="base" type="decimal" role="input"/>
+      <champ id="autres.compensation_3.taux" colonne="taux" type="rate" role="constant" defaut="0.03"/>
+      <champ id="autres.compensation_3.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="autres.compensation_5" libelle_fr="12. Redevance de compensation — 5 %" libelle_ar="أتاوة الدعم 5%">
+      <champ id="autres.compensation_5.base" colonne="base" type="decimal" role="input"/>
+      <champ id="autres.compensation_5.taux" colonne="taux" type="rate" role="constant" defaut="0.05"/>
+      <champ id="autres.compensation_5.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="autres.solid_fruits_legumes" libelle_fr="13. Solidarité calamités — fruits et légumes" libelle_ar="الخضر والغلال">
+      <champ id="autres.solid_fruits_legumes.base" colonne="base" type="decimal" role="input"/>
+      <champ id="autres.solid_fruits_legumes.taux" colonne="taux" type="rate" role="constant" defaut="0.01"/>
+      <champ id="autres.solid_fruits_legumes.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="autres.solid_cereales" libelle_fr="13. Solidarité calamités — céréales" libelle_ar="الحبوب">
+      <champ id="autres.solid_cereales.base" colonne="base" type="decimal" role="input"/>
+      <champ id="autres.solid_cereales.taux" colonne="taux" type="rate" role="constant" defaut="0.01"/>
+      <champ id="autres.solid_cereales.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="autres.solid_olives" libelle_fr="13. Solidarité calamités — olives" libelle_ar="الزيتون">
+      <champ id="autres.solid_olives.base" colonne="base" type="decimal" role="input"/>
+      <champ id="autres.solid_olives.taux" colonne="taux" type="rate" role="constant" defaut="0.01"/>
+      <champ id="autres.solid_olives.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="autres.solid_peche" libelle_fr="13. Solidarité calamités — produits de la pêche" libelle_ar="منتجات الصيد البحري">
+      <champ id="autres.solid_peche.base" colonne="base" type="decimal" role="input"/>
+      <champ id="autres.solid_peche.taux" colonne="taux" type="rate" role="constant" defaut="0.01"/>
+      <champ id="autres.solid_peche.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="autres.taxe_sejour" libelle_fr="14. Taxe de séjour" libelle_ar="معلوم الإقامة بالمؤسسات السياحية">
+      <champ id="autres.taxe_sejour.base" colonne="base" type="decimal" role="input"/>
+      <champ id="autres.taxe_sejour.du" colonne="du" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="autres.sante_publique" libelle_fr="15. Fonds de soutien à la santé publique" libelle_ar="صندوق دعم الصحة العمومية">
+      <champ id="autres.sante_publique.base" colonne="base" type="decimal" role="input"/>
+      <champ id="autres.sante_publique.taux" colonne="taux" type="rate" role="constant" defaut="0.01"/>
+      <champ id="autres.sante_publique.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="autres.sucre" libelle_fr="16. Droit sur le sucre" libelle_ar="المعلوم على السكر">
+      <champ id="autres.sucre.base" colonne="base" type="decimal" role="input"/>
+      <champ id="autres.sucre.taux" colonne="taux" type="unit_rate" role="constant" defaut="0.1"/>
+      <champ id="autres.sucre.unite" colonne="unite" type="text" role="constant" defaut="D/kg"/>
+      <champ id="autres.sucre.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="autres.lait_beurre" libelle_fr="17. Dérivés du lait — beurre" libelle_ar="الزبدة">
+      <champ id="autres.lait_beurre.base" colonne="base" type="decimal" role="input"/>
+      <champ id="autres.lait_beurre.taux" colonne="taux" type="unit_rate" role="constant" defaut="1.5"/>
+      <champ id="autres.lait_beurre.unite" colonne="unite" type="text" role="constant" defaut="D/kg"/>
+      <champ id="autres.lait_beurre.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="autres.lait_creme" libelle_fr="17. Dérivés du lait — crème" libelle_ar="القشدة">
+      <champ id="autres.lait_creme.base" colonne="base" type="decimal" role="input"/>
+      <champ id="autres.lait_creme.taux" colonne="taux" type="unit_rate" role="constant" defaut="2"/>
+      <champ id="autres.lait_creme.unite" colonne="unite" type="text" role="constant" defaut="D/kg"/>
+      <champ id="autres.lait_creme.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="autres.lait_fromages" libelle_fr="17. Dérivés du lait — fromages" libelle_ar="الأجبان الأخرى">
+      <champ id="autres.lait_fromages.base" colonne="base" type="decimal" role="input"/>
+      <champ id="autres.lait_fromages.taux" colonne="taux" type="unit_rate" role="constant" defaut="3"/>
+      <champ id="autres.lait_fromages.unite" colonne="unite" type="text" role="constant" defaut="D/kg"/>
+      <champ id="autres.lait_fromages.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="autres.secu_recharges" libelle_fr="18. Sécurité sociale — 0,100 DT par recharge ≥ 5 DT" libelle_ar="شحن رصيد الهاتف الجوال">
+      <champ id="autres.secu_recharges.base" colonne="base" type="decimal" role="input"/>
+      <champ id="autres.secu_recharges.taux" colonne="taux" type="unit_rate" role="constant" defaut="0.1"/>
+      <champ id="autres.secu_recharges.unite" colonne="unite" type="text" role="constant" defaut="D/opération"/>
+      <champ id="autres.secu_recharges.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="autres.secu_location_voitures" libelle_fr="18. Sécurité sociale — 2 DT par jour de location de voiture" libelle_ar="كراء السيارات">
+      <champ id="autres.secu_location_voitures.base" colonne="base" type="decimal" role="input"/>
+      <champ id="autres.secu_location_voitures.taux" colonne="taux" type="unit_rate" role="constant" defaut="2"/>
+      <champ id="autres.secu_location_voitures.unite" colonne="unite" type="text" role="constant" defaut="D/jour"/>
+      <champ id="autres.secu_location_voitures.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="autres.handicap" libelle_fr="19. Fonds des personnes handicapées" libelle_ar="صندوق النهوض بالأشخاص ذوي الإعاقة">
+      <champ id="autres.handicap.base" colonne="base" type="decimal" role="input"/>
+      <champ id="autres.handicap.taux" colonne="taux" type="rate" role="constant" defaut="0.01"/>
+      <champ id="autres.handicap.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="autres.total" libelle_fr="Total autres taxes" libelle_ar="المجموع">
+      <champ id="autres.total.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+  </section>
+  <section id="timbre" titre_fr="Droit de timbre" titre_ar="معلوم الطابع الجبائي" pageFormulaire="8" toujoursIncluse="false">
+    <ligne id="timbre.I_telecom" libelle_fr="I. Montants facturés téléphone et internet" libelle_ar="خدمات الهاتف والإنترنت">
+      <champ id="timbre.I_telecom.du" colonne="du" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="timbre.II_tickets" libelle_fr="II. Tickets de caisse (grandes surfaces, marques étrangères)" libelle_ar="تذاكر البيع">
+      <champ id="timbre.II_tickets.nb_filiales" colonne="nb_filiales" type="integer" role="input"/>
+      <champ id="timbre.II_tickets.nombre" colonne="nombre" type="integer" role="input"/>
+      <champ id="timbre.II_tickets.taux" colonne="taux" type="unit_rate" role="constant" defaut="0.1"/>
+      <champ id="timbre.II_tickets.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="timbre.III_f50_100" libelle_fr="III. Factures grandes surfaces de 50 à 100 DT" libelle_ar="الفواتير من 50 إلى 100 د">
+      <champ id="timbre.III_f50_100.nombre" colonne="nombre" type="integer" role="input"/>
+      <champ id="timbre.III_f50_100.taux" colonne="taux" type="unit_rate" role="constant" defaut="1.5"/>
+      <champ id="timbre.III_f50_100.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="timbre.III_f100" libelle_fr="III. Factures grandes surfaces &gt; 100 DT" libelle_ar="الفواتير التي تفوق 100 د">
+      <champ id="timbre.III_f100.nombre" colonne="nombre" type="integer" role="input"/>
+      <champ id="timbre.III_f100.taux" colonne="taux" type="unit_rate" role="constant" defaut="2"/>
+      <champ id="timbre.III_f100.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="timbre.III_total" libelle_fr="Total III" libelle_ar="المجموع III">
+      <champ id="timbre.III_total.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="timbre.IV_total" libelle_fr="Total IV — autres documents (somme du tableau répétable 08b)" libelle_ar="المجموع IV">
+      <champ id="timbre.IV_total.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="timbre.V_total" libelle_fr="V. Total général (I + II + III + IV)" libelle_ar="المجموع العام">
+      <champ id="timbre.V_total.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <tableau id="timbre_docs" titre_fr="Timbre — autres documents (IV)" titre_ar="المعلوم على الوثائق الأخرى" repetable="true">
+      <colonnes>
+        <colonne cle="type_document" libelle_fr="Nature du document" type="text" role="input"/>
+        <colonne cle="nb_filiales" libelle_fr="Nombre de filiales" type="integer" role="input"/>
+        <colonne cle="code_document" libelle_fr="Code (1 carte grise 10 DT, 2 billet transport intl. 5 DT, 3 facture/effet 1 DT, 9 autres)" type="enum" role="input" valeurs="1 2 3 9"/>
+        <colonne cle="nb_documents" libelle_fr="Nombre de documents" type="integer" role="input"/>
+        <colonne cle="du" libelle_fr="Droit dû" type="decimal" role="input"/>
+      </colonnes>
+      <lignes><!-- 0..n : <ligne n="1"><cellule cle="...">valeur</cellule>...</ligne> --></lignes>
+    </tableau>
+  </section>
+  <section id="hotel" titre_fr="Taxe hôtelière" titre_ar="المعلوم على النزل" pageFormulaire="8" toujoursIncluse="false">
+    <ligne id="hotel.taxe" libelle_fr="CA brut" libelle_ar="رقم المعاملات الخام">
+      <champ id="hotel.taxe.base" colonne="base" type="decimal" role="input"/>
+      <champ id="hotel.taxe.taux" colonne="taux" type="rate" role="constant" defaut="0.02"/>
+      <champ id="hotel.taxe.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <tableau id="hotel_rep" titre_fr="Taxe hôtelière — répartition" titre_ar="توزيع المعلوم على النزل" repetable="true">
+      <colonnes>
+        <colonne cle="collectivite" libelle_fr="Collectivité locale" type="text" role="input"/>
+        <colonne cle="num_filiale" libelle_fr="N° établissement" type="text" role="input"/>
+        <colonne cle="adresse" libelle_fr="Adresse" type="text" role="input"/>
+        <colonne cle="surface" libelle_fr="Surface (m²)" type="decimal" role="input"/>
+        <colonne cle="part_collectivite" libelle_fr="Part de la collectivité" type="decimal" role="input"/>
+      </colonnes>
+      <lignes><!-- 0..n : <ligne n="1"><cellule cle="...">valeur</cellule>...</ligne> --></lignes>
+    </tableau>
+  </section>
+  <section id="tcl" titre_fr="Taxe sur les établissements (TCL)" titre_ar="المعلوم على المؤسسات ذات الصبغة الصناعية أو التجارية أو المهنية" pageFormulaire="8-9" toujoursIncluse="false">
+    <ligne id="tcl.regime" libelle_fr="Régime (1 prix homologués, 2 = 25 % de l'IS/IR, 3 autres)" libelle_ar="الصنف">
+      <champ id="tcl.regime.valeur" colonne="valeur" type="enum" role="input" valeurs="1 2 3"/>
+    </ligne>
+    <ligne id="tcl.r1_local" libelle_fr="Régime 1 — CA local brut" libelle_ar="رقم المعاملات المحلي">
+      <champ id="tcl.r1_local.base" colonne="base" type="decimal" role="input"/>
+      <champ id="tcl.r1_local.taux" colonne="taux" type="rate" role="constant" defaut="0.001"/>
+      <champ id="tcl.r1_local.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="tcl.r1_export" libelle_fr="Régime 1 — CA export" libelle_ar="رقم المعاملات من التصدير">
+      <champ id="tcl.r1_export.base" colonne="base" type="decimal" role="input"/>
+      <champ id="tcl.r1_export.taux" colonne="taux" type="rate" role="constant" defaut="0.001"/>
+      <champ id="tcl.r1_export.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="tcl.r2_impot" libelle_fr="Régime 2 — IS ou IR dû" libelle_ar="الضريبة المستوجبة">
+      <champ id="tcl.r2_impot.base" colonne="base" type="decimal" role="input"/>
+      <champ id="tcl.r2_impot.taux" colonne="taux" type="rate" role="constant" defaut="0.25"/>
+      <champ id="tcl.r2_impot.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="tcl.r3_local" libelle_fr="Régime 3 — CA local brut" libelle_ar="رقم المعاملات المحلي الخام">
+      <champ id="tcl.r3_local.base" colonne="base" type="decimal" role="input"/>
+      <champ id="tcl.r3_local.taux" colonne="taux" type="rate" role="constant" defaut="0.002"/>
+      <champ id="tcl.r3_local.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="tcl.r3_export" libelle_fr="Régime 3 — CA export et assimilé" libelle_ar="رقم المعاملات من التصدير">
+      <champ id="tcl.r3_export.base" colonne="base" type="decimal" role="input"/>
+      <champ id="tcl.r3_export.taux" colonne="taux" type="rate" role="constant" defaut="0.001"/>
+      <champ id="tcl.r3_export.du" colonne="du" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="tcl.tcl_mois" libelle_fr="TCL du mois (I)" libelle_ar="المعلوم (I)">
+      <champ id="tcl.tcl_mois.valeur" colonne="valeur" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="tcl.mois_precedents" libelle_fr="TCL des mois précédents" libelle_ar="المعلوم المستوجب بعنوان الأشهر السابقة">
+      <champ id="tcl.mois_precedents.valeur" colonne="valeur" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="tcl.cumul" libelle_fr="Total cumulé" libelle_ar="المجموع">
+      <champ id="tcl.cumul.valeur" colonne="valeur" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="tcl.annuel_II" libelle_fr="TCL due annuellement (II)" libelle_ar="المعلوم المستوجب سنويا (II)">
+      <champ id="tcl.annuel_II.valeur" colonne="valeur" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="tcl.minimum_III" libelle_fr="Minimum de la TCL (III) — communiqué par la collectivité" libelle_ar="الحد الأدنى (III)">
+      <champ id="tcl.minimum_III.valeur" colonne="valeur" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="tcl.reste_minimum" libelle_fr="Reste dû (III − II)" libelle_ar="الباقي المستوجب">
+      <champ id="tcl.reste_minimum.valeur" colonne="valeur" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="tcl.rep_montant_immeubles" libelle_fr="Répartition : montant à répartir (activité en immeubles)" libelle_ar="مبلغ المعلوم القابل للتوزيع — عقارات">
+      <champ id="tcl.rep_montant_immeubles.valeur" colonne="valeur" type="decimal" role="input"/>
+    </ligne>
+    <ligne id="tcl.rep_surface_batie" libelle_fr="Répartition : surface bâtie totale (m²)" libelle_ar="المساحة المبنية الجملية">
+      <champ id="tcl.rep_surface_batie.valeur" colonne="valeur" type="decimal" role="input" unite="m2"/>
+    </ligne>
+    <ligne id="tcl.rep_surface_non_batie" libelle_fr="Répartition : surface non bâtie ou non couverte totale (m²)" libelle_ar="المساحة غير المبنية">
+      <champ id="tcl.rep_surface_non_batie.valeur" colonne="valeur" type="decimal" role="input" unite="m2"/>
+    </ligne>
+    <ligne id="tcl.rep_nb_carrieres" libelle_fr="Répartition : nombre de carrières" libelle_ar="عدد المقاطع">
+      <champ id="tcl.rep_nb_carrieres.valeur" colonne="valeur" type="integer" role="input"/>
+    </ligne>
+    <ligne id="tcl.rep_montant_sans_immeuble" libelle_fr="Répartition : montant à répartir (sans immeuble)" libelle_ar="المبلغ القابل للتوزيع — دون عقارات">
+      <champ id="tcl.rep_montant_sans_immeuble.valeur" colonne="valeur" type="decimal" role="input"/>
+    </ligne>
+    <tableau id="tcl_rep_immeubles" titre_fr="TCL — répartition par immeuble" titre_ar="توزيع المعلوم على المؤسسات — العقارات" repetable="true">
+      <colonnes>
+        <colonne cle="collectivite" libelle_fr="Collectivité locale" type="text" role="input"/>
+        <colonne cle="type_bien" libelle_fr="Type (1 bâti, 2 non bâti, 3 carrière)" type="enum" role="input" valeurs="1 2 3"/>
+        <colonne cle="num_filiale" libelle_fr="N° établissement" type="text" role="input"/>
+        <colonne cle="adresse" libelle_fr="Adresse" type="text" role="input"/>
+        <colonne cle="surface_batie" libelle_fr="Surface bâtie (m²)" type="decimal" role="input"/>
+        <colonne cle="surface_non_batie" libelle_fr="Surface non bâtie (m²)" type="decimal" role="input"/>
+        <colonne cle="tib" libelle_fr="Taxe sur immeubles bâtis (communiquée)" type="decimal" role="input"/>
+        <colonne cle="part_collectivite" libelle_fr="Part de la collectivité" type="decimal" role="input"/>
+      </colonnes>
+      <lignes><!-- 0..n : <ligne n="1"><cellule cle="...">valeur</cellule>...</ligne> --></lignes>
+    </tableau>
+    <tableau id="tcl_rep_ca" titre_fr="TCL — répartition par chiffre d'affaires" titre_ar="توزيع المعلوم حسب رقم المعاملات" repetable="true">
+      <colonnes>
+        <colonne cle="collectivite" libelle_fr="Collectivité locale" type="text" role="input"/>
+        <colonne cle="ca" libelle_fr="CA réalisé dans la collectivité" type="decimal" role="input"/>
+        <colonne cle="part_collectivite" libelle_fr="Part de la collectivité" type="decimal" role="input"/>
+      </colonnes>
+      <lignes><!-- 0..n : <ligne n="1"><cellule cle="...">valeur</cellule>...</ligne> --></lignes>
+    </tableau>
+  </section>
+  <section id="licence" titre_fr="Droit de licence (débits de boissons)" titre_ar="معلوم الإجازة" pageFormulaire="9" toujoursIncluse="false">
+    <ligne id="licence.annee" libelle_fr="Année concernée" libelle_ar="السنة">
+      <champ id="licence.annee.valeur" colonne="valeur" type="integer" role="input"/>
+    </ligne>
+    <ligne id="licence.total" libelle_fr="Total général (somme du tableau 11b)" libelle_ar="المجموع العام">
+      <champ id="licence.total.valeur" colonne="valeur" type="decimal" role="computed"/>
+    </ligne>
+    <tableau id="licence_lignes" titre_fr="Droit de licence par collectivité" titre_ar="معلوم الإجازة حسب الجماعة المحلية" repetable="true">
+      <colonnes>
+        <colonne cle="collectivite" libelle_fr="Collectivité locale" type="text" role="input"/>
+        <colonne cle="nb_cat1" libelle_fr="Nombre de débits — catégorie 1" type="integer" role="input"/>
+        <colonne cle="montant_cat1" libelle_fr="Montant catégorie 1 (300 DT)" type="decimal" role="computed" formule="nb_cat1*300"/>
+        <colonne cle="nb_cat2" libelle_fr="Nombre de débits — catégorie 2" type="integer" role="input"/>
+        <colonne cle="montant_cat2" libelle_fr="Montant catégorie 2 (150 DT)" type="decimal" role="computed" formule="nb_cat2*150"/>
+        <colonne cle="nb_cat3" libelle_fr="Nombre de débits — catégorie 3" type="integer" role="input"/>
+        <colonne cle="montant_cat3" libelle_fr="Montant catégorie 3 (25 DT)" type="decimal" role="computed" formule="nb_cat3*25"/>
+        <colonne cle="total" libelle_fr="Total" type="decimal" role="computed" formule="montant_cat1+montant_cat2+montant_cat3"/>
+      </colonnes>
+      <lignes><!-- 0..n : <ligne n="1"><cellule cle="...">valeur</cellule>...</ligne> --></lignes>
+    </tableau>
+  </section>
+  <section id="recap" titre_fr="Récapitulatif des impôts et taxes à payer" titre_ar="خلاصة الأداءات والمعاليم الواجب دفعها" pageFormulaire="9" toujoursIncluse="true">
+    <ligne id="recap.ras" libelle_fr="Retenue à la source" libelle_ar="الخصم من المورد">
+      <champ id="recap.ras.principal" colonne="principal" type="decimal" role="computed"/>
+      <champ id="recap.ras.deduction" colonne="deduction" type="decimal" role="input"/>
+      <champ id="recap.ras.du" colonne="du" type="decimal" role="computed"/>
+      <champ id="recap.ras.penalites" colonne="penalites" type="decimal" role="input"/>
+      <champ id="recap.ras.total" colonne="total" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="recap.tfp" libelle_fr="TFP" libelle_ar="الأداء على التكوين المهني">
+      <champ id="recap.tfp.principal" colonne="principal" type="decimal" role="computed"/>
+      <champ id="recap.tfp.deduction" colonne="deduction" type="decimal" role="input"/>
+      <champ id="recap.tfp.du" colonne="du" type="decimal" role="computed"/>
+      <champ id="recap.tfp.penalites" colonne="penalites" type="decimal" role="input"/>
+      <champ id="recap.tfp.total" colonne="total" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="recap.foprolos" libelle_fr="FOPROLOS" libelle_ar="المساهمة في صندوق النهوض بالمسكن">
+      <champ id="recap.foprolos.principal" colonne="principal" type="decimal" role="computed"/>
+      <champ id="recap.foprolos.deduction" colonne="deduction" type="decimal" role="input"/>
+      <champ id="recap.foprolos.du" colonne="du" type="decimal" role="computed"/>
+      <champ id="recap.foprolos.penalites" colonne="penalites" type="decimal" role="input"/>
+      <champ id="recap.foprolos.total" colonne="total" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="recap.dc" libelle_fr="Droit de consommation" libelle_ar="المعلوم على الاستهلاك">
+      <champ id="recap.dc.principal" colonne="principal" type="decimal" role="computed"/>
+      <champ id="recap.dc.deduction" colonne="deduction" type="decimal" role="input"/>
+      <champ id="recap.dc.du" colonne="du" type="decimal" role="computed"/>
+      <champ id="recap.dc.penalites" colonne="penalites" type="decimal" role="input"/>
+      <champ id="recap.dc.total" colonne="total" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="recap.tva" libelle_fr="TVA" libelle_ar="الأداء على القيمة المضافة">
+      <champ id="recap.tva.principal" colonne="principal" type="decimal" role="computed"/>
+      <champ id="recap.tva.deduction" colonne="deduction" type="decimal" role="input"/>
+      <champ id="recap.tva.du" colonne="du" type="decimal" role="computed"/>
+      <champ id="recap.tva.penalites" colonne="penalites" type="decimal" role="input"/>
+      <champ id="recap.tva.total" colonne="total" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="recap.autres" libelle_fr="Autres taxes" libelle_ar="معاليم أخرى">
+      <champ id="recap.autres.principal" colonne="principal" type="decimal" role="computed"/>
+      <champ id="recap.autres.deduction" colonne="deduction" type="decimal" role="input"/>
+      <champ id="recap.autres.du" colonne="du" type="decimal" role="computed"/>
+      <champ id="recap.autres.penalites" colonne="penalites" type="decimal" role="input"/>
+      <champ id="recap.autres.total" colonne="total" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="recap.timbre" libelle_fr="Droit de timbre" libelle_ar="معاليم الطابع الجبائي">
+      <champ id="recap.timbre.principal" colonne="principal" type="decimal" role="computed"/>
+      <champ id="recap.timbre.deduction" colonne="deduction" type="decimal" role="input"/>
+      <champ id="recap.timbre.du" colonne="du" type="decimal" role="computed"/>
+      <champ id="recap.timbre.penalites" colonne="penalites" type="decimal" role="input"/>
+      <champ id="recap.timbre.total" colonne="total" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="recap.hotel" libelle_fr="Taxe hôtelière" libelle_ar="المعلوم على النزل">
+      <champ id="recap.hotel.principal" colonne="principal" type="decimal" role="computed"/>
+      <champ id="recap.hotel.deduction" colonne="deduction" type="decimal" role="input"/>
+      <champ id="recap.hotel.du" colonne="du" type="decimal" role="computed"/>
+      <champ id="recap.hotel.penalites" colonne="penalites" type="decimal" role="input"/>
+      <champ id="recap.hotel.total" colonne="total" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="recap.tcl" libelle_fr="TCL" libelle_ar="المعلوم على المؤسسات">
+      <champ id="recap.tcl.principal" colonne="principal" type="decimal" role="computed"/>
+      <champ id="recap.tcl.deduction" colonne="deduction" type="decimal" role="input"/>
+      <champ id="recap.tcl.du" colonne="du" type="decimal" role="computed"/>
+      <champ id="recap.tcl.penalites" colonne="penalites" type="decimal" role="input"/>
+      <champ id="recap.tcl.total" colonne="total" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="recap.licence" libelle_fr="Droit de licence" libelle_ar="معلوم الإجازة">
+      <champ id="recap.licence.principal" colonne="principal" type="decimal" role="computed"/>
+      <champ id="recap.licence.deduction" colonne="deduction" type="decimal" role="input"/>
+      <champ id="recap.licence.du" colonne="du" type="decimal" role="computed"/>
+      <champ id="recap.licence.penalites" colonne="penalites" type="decimal" role="input"/>
+      <champ id="recap.licence.total" colonne="total" type="decimal" role="computed"/>
+    </ligne>
+    <ligne id="recap.total" libelle_fr="Total" libelle_ar="المجموع">
+      <champ id="recap.total.principal" colonne="principal" type="decimal" role="computed"/>
+      <champ id="recap.total.deduction" colonne="deduction" type="decimal" role="computed"/>
+      <champ id="recap.total.du" colonne="du" type="decimal" role="computed"/>
+      <champ id="recap.total.penalites" colonne="penalites" type="decimal" role="computed"/>
+      <champ id="recap.total.total" colonne="total" type="decimal" role="computed"/>
+    </ligne>
+  </section>
+  <section id="paiement" titre_fr="Recette des finances, paiement et signature" titre_ar="القباضة المالية والإمضاء" pageFormulaire="10" toujoursIncluse="true">
+    <ligne id="paiement.recette" libelle_fr="Recette des finances" libelle_ar="القباضة المالية">
+      <champ id="paiement.recette.valeur" colonne="valeur" type="text" role="input"/>
+    </ligne>
+    <ligne id="paiement.code_recette" libelle_fr="Code recette" libelle_ar="رمز القباضة">
+      <champ id="paiement.code_recette.valeur" colonne="valeur" type="text" role="input"/>
+    </ligne>
+    <ligne id="paiement.code_paiement" libelle_fr="Code paiement (1 total, 2 différé)" libelle_ar="رمز الدفع">
+      <champ id="paiement.code_paiement.valeur" colonne="valeur" type="enum" role="input" valeurs="1 2"/>
+    </ligne>
+    <ligne id="paiement.num_quittance" libelle_fr="N° de quittance" libelle_ar="رقم الوصل">
+      <champ id="paiement.num_quittance.valeur" colonne="valeur" type="text" role="input"/>
+    </ligne>
+    <ligne id="paiement.date_quittance" libelle_fr="Date de quittance" libelle_ar="تاريخ الوصل">
+      <champ id="paiement.date_quittance.valeur" colonne="valeur" type="date" role="input"/>
+    </ligne>
+    <ligne id="paiement.lieu_signature" libelle_fr="Fait à" libelle_ar="في">
+      <champ id="paiement.lieu_signature.valeur" colonne="valeur" type="text" role="input"/>
+    </ligne>
+    <ligne id="paiement.date_signature" libelle_fr="Date de signature" libelle_ar="التاريخ">
+      <champ id="paiement.date_signature.valeur" colonne="valeur" type="date" role="input"/>
+    </ligne>
+  </section>
+</declarationMensuelle>

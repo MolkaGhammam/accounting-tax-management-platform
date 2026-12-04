@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="منصة القانون الذكي">
+  <defs>
+    <linearGradient id="petrolTeal" x1="64" y1="32" x2="192" y2="224" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#073F4B"/>
+      <stop offset="0.58" stop-color="#12414F"/>
+      <stop offset="1" stop-color="#19B9A7"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="72" y1="80" x2="184" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2DD4BF"/>
+      <stop offset="1" stop-color="#1F8A7D"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="256" height="256" rx="56" fill="#F8FAFA"/>
+
+  <path
+    d="M68 77 124 51v28L79 98v36H68V77Zm120 0-56-26v28l45 19v36h11V77Z"
+    fill="url(#petrolTeal)"
+  />
+
+  <path
+    d="M82 101h39v62c0 19-10 34-28 45l-17-18c14-8 21-18 21-31v-34H82v-24Zm93 0h-39v62c0 19 10 34 28 45l17-18c-14-8-21-18-21-31v-34h15v-24Z"
+    fill="url(#petrolTeal)"
+  />
+
+  <path
+    d="M128 79v121"
+    stroke="url(#teal)"
+    stroke-width="10"
+    stroke-linecap="round"
+  />
+  <circle cx="128" cy="76" r="12" fill="url(#teal)"/>
+  <circle cx="128" cy="202" r="12" fill="url(#teal)"/>
+  <circle cx="128" cy="169" r="6" fill="#1F8A7D"/>
+
+  <g fill="none" stroke="url(#teal)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M128 175 104 191v17l-21 16"/>
+    <path d="M128 175 152 191v17l21 16"/>
+  </g>
+  <circle cx="78" cy="228" r="8" fill="#F8FAFA" stroke="#1F8A7D" stroke-width="7"/>
+  <circle cx="178" cy="228" r="8" fill="#F8FAFA" stroke="#1F8A7D" stroke-width="7"/>
+
+  <g fill="none" stroke="url(#teal)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M80 126 62 166"/>
+    <path d="M80 126 98 166"/>
+    <path d="M176 126 158 166"/>
+    <path d="M176 126 194 166"/>
+  </g>
+  <path d="M44 169h73c-6 17-19 27-37 27s-30-10-36-27Z" fill="url(#teal)"/>
+  <path d="M139 169h73c-6 17-19 27-37 27s-30-10-36-27Z" fill="url(#teal)"/>
+  <circle cx="80" cy="123" r="11" fill="url(#teal)" stroke="#F8FAFA" stroke-width="5"/>
+  <circle cx="176" cy="123" r="11" fill="url(#teal)" stroke="#F8FAFA" stroke-width="5"/>
+</svg>

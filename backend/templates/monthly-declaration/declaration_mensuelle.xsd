@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Valide les fichiers modèle ET remplis (sections et lignes optionnelles : nombre de pages variable). -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:tradrly:dgi:declaration-mensuelle:2026" xmlns="urn:tradrly:dgi:declaration-mensuelle:2026" elementFormDefault="qualified">
+  <xs:element name="declarationMensuelle">
+    <xs:complexType><xs:sequence>
+      <xs:element name="section" type="SectionT" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="version" type="xs:string" use="required"/>
+    <xs:attribute name="formulaire" type="xs:string"/>
+    <xs:attribute name="nombreSections" type="xs:int"/>
+    <xs:anyAttribute processContents="lax"/></xs:complexType>
+  </xs:element>
+  <xs:complexType name="SectionT"><xs:sequence>
+      <xs:element name="ligne" type="LigneT" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="tableau" type="TableauT" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence><xs:attribute name="id" type="xs:string" use="required"/><xs:anyAttribute processContents="lax"/></xs:complexType>
+  <xs:complexType name="LigneT"><xs:sequence>
+      <xs:element name="champ" type="ChampT" maxOccurs="unbounded"/>
+    </xs:sequence><xs:attribute name="id" type="xs:string" use="required"/><xs:anyAttribute processContents="lax"/></xs:complexType>
+  <xs:complexType name="ChampT"><xs:simpleContent><xs:extension base="xs:string">
+      <xs:attribute name="id" type="xs:string" use="required"/><xs:anyAttribute processContents="lax"/>
+  </xs:extension></xs:simpleContent></xs:complexType>
+  <xs:complexType name="TableauT"><xs:sequence>
+      <xs:element name="colonnes" minOccurs="0"><xs:complexType><xs:sequence>
+        <xs:element name="colonne" maxOccurs="unbounded"><xs:complexType><xs:attribute name="cle" type="xs:string" use="required"/><xs:anyAttribute processContents="lax"/></xs:complexType></xs:element>
+      </xs:sequence></xs:complexType></xs:element>
+      <xs:element name="lignes"><xs:complexType><xs:sequence>
+        <xs:element name="ligne" minOccurs="0" maxOccurs="unbounded"><xs:complexType><xs:sequence>
+          <xs:element name="cellule" maxOccurs="unbounded"><xs:complexType><xs:simpleContent><xs:extension base="xs:string">
+            <xs:attribute name="cle" type="xs:string" use="required"/></xs:extension></xs:simpleContent></xs:complexType></xs:element>
+        </xs:sequence><xs:attribute name="n" type="xs:int"/><xs:attribute name="type" type="xs:string"/></xs:complexType></xs:element>
+      </xs:sequence></xs:complexType></xs:element>
+    </xs:sequence><xs:attribute name="id" type="xs:string" use="required"/><xs:anyAttribute processContents="lax"/></xs:complexType>
+</xs:schema>
